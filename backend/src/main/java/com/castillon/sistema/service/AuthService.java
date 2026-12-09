@@ -9,6 +9,7 @@ import com.castillon.sistema.domain.Usuario;
 import com.castillon.sistema.repository.TipoUsuarioRepository;
 import com.castillon.sistema.repository.UsuarioRepository;
 import com.castillon.sistema.security.JwtService;
+import com.castillon.sistema.security.PlainTextPasswordEncoder;
 import com.castillon.sistema.security.RoleMapper;
 import java.util.List;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -57,6 +58,10 @@ public class AuthService {
         Usuario usuario = findByLogeo(logeo);
         if (!passwordEncoder.matches(request.actual(), usuario.getClave())) {
             throw new BadCredentialsException("La clave actual no es correcta");
+        }
+        if (request.nueva() == null || request.nueva().isBlank()
+                || request.nueva().trim().length() > PlainTextPasswordEncoder.MAX_LENGTH) {
+            throw new IllegalArgumentException("La clave nueva debe tener entre 1 y 5 caracteres");
         }
         usuario.setClave(passwordEncoder.encode(request.nueva()));
         usuarioRepository.save(usuario);

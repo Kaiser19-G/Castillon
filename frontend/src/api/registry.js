@@ -495,7 +495,7 @@ export const entities = [
     "table": "EMPRESA",
     "label": "Empresa",
     "group": "Maestros",
-    "hasPhoto": true,
+    "hasPhoto": false,
     "idField": "idEmpresa",
     "labelField": "razonSocial",
     "fields": [
@@ -734,7 +734,7 @@ export const entities = [
     "table": "PERSONA",
     "label": "Persona",
     "group": "Maestros",
-    "hasPhoto": true,
+    "hasPhoto": false,
     "idField": "idPersona",
     "labelField": "nombres",
     "fields": [
@@ -832,7 +832,7 @@ export const entities = [
     "table": "PRODUCTO",
     "label": "Producto",
     "group": "Comercial",
-    "hasPhoto": true,
+    "hasPhoto": false,
     "idField": "idProducto",
     "labelField": "nomproducto",
     "fields": [
@@ -955,7 +955,7 @@ export const entities = [
     "table": "USUARIO",
     "label": "Usuario",
     "group": "Administrativo",
-    "hasPhoto": true,
+    "hasPhoto": false,
     "idField": "idUsuario",
     "labelField": "logeo",
     "fields": [

@@ -6,7 +6,7 @@ import com.castillon.sistema.exception.ResourceNotFoundException;
 import com.castillon.sistema.repository.EmpleadoRepository;
 import com.castillon.sistema.repository.TipoUsuarioRepository;
 import com.castillon.sistema.repository.UsuarioRepository;
-import com.castillon.sistema.security.RoleMapper;
+import com.castillon.sistema.security.PlainTextPasswordEncoder;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -76,8 +76,11 @@ public class UsuarioService {
 
     private String encodeClave(String clave, boolean create) {
         if (clave == null || clave.isBlank()) {
-            return create ? passwordEncoder.encode("123456") : null;
+            return create ? passwordEncoder.encode("12345") : null;
         }
-        return RoleMapper.isHashed(clave) ? clave : passwordEncoder.encode(clave);
+        if (clave.trim().length() > PlainTextPasswordEncoder.MAX_LENGTH) {
+            throw new IllegalArgumentException("La clave no puede tener más de 5 caracteres");
+        }
+        return passwordEncoder.encode(clave);
     }
 }

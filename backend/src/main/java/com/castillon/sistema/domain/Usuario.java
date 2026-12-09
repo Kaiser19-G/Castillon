@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -41,15 +42,14 @@ public class Usuario {
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ToString.Exclude
-    @Column(name = "CLAVE", length = 255)
-    @Size(max = 255, message = "CLAVE no puede exceder 255 caracteres")
+    @Column(name = "CLAVE", columnDefinition = "char(5)")
+    @Size(max = 5, message = "CLAVE no puede exceder 5 caracteres")
     private String clave;
 
     @Column(name = "ESTADO", columnDefinition = "char(1)")
     @Size(max = 1, message = "ESTADO no puede exceder 1 caracteres")
     private String estado;
 
-    @Column(name = "FOTO_URL", columnDefinition = "nvarchar(255)")
-    @Size(max = 255, message = "FOTO_URL no puede exceder 255 caracteres")
+    @Transient // La tabla original no tiene columna FOTO_URL: no se lee ni se guarda en BD
     private String fotoUrl;
 }

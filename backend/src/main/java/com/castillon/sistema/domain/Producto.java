@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
@@ -52,7 +53,6 @@ public class Producto {
     @Size(max = 1, message = "ESTADO no puede exceder 1 caracteres")
     private String estado;
 
-    @Column(name = "FOTO_URL", columnDefinition = "nvarchar(255)")
-    @Size(max = 255, message = "FOTO_URL no puede exceder 255 caracteres")
+    @Transient // La tabla original no tiene columna FOTO_URL: no se lee ni se guarda en BD
     private String fotoUrl;
 }
