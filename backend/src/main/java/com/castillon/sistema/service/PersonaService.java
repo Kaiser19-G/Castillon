@@ -22,6 +22,23 @@ public class PersonaService {
         this.distritoRepository = distritoRepository;
     }
 
+    /** DNI: 8 digitos y sin repetir. Solo se exige el formato si el DNI es nuevo o cambio (hay datos antiguos). */
+    private void validateDni(Persona entity, Persona actual) {
+        String dni = entity.getDni() == null ? null : entity.getDni().trim();
+        entity.setDni(dni == null || dni.isEmpty() ? null : dni);
+        if (entity.getDni() == null) return;
+        boolean cambio = actual == null || actual.getDni() == null || !entity.getDni().equals(actual.getDni().trim());
+        if (cambio && !entity.getDni().matches("\\d{8}")) {
+            throw new IllegalArgumentException("El DNI debe tener exactamente 8 dígitos");
+        }
+        boolean repetido = actual == null
+                ? repository.existsByDni(entity.getDni())
+                : repository.existsByDniAndIdPersonaNot(entity.getDni(), actual.getIdPersona());
+        if (repetido) {
+            throw new IllegalArgumentException("Ya existe una persona registrada con el DNI " + entity.getDni());
+        }
+    }
+
     private void validateReferences(Persona entity) {
         if (entity.getIdDistrito() != null && !distritoRepository.existsById(entity.getIdDistrito())) {
             throw new InvalidReferenceException("DISTRITO", entity.getIdDistrito());
@@ -43,14 +60,17 @@ public class PersonaService {
     @Transactional
     public Persona create(Persona entity) {
         validateReferences(entity);
+        validateDni(entity, null);
+        if (entity.getEstado() == null || entity.getEstado().isBlank()) entity.setEstado("1");
         entity.setIdPersona(null);
         return repository.save(entity);
     }
 
     @Transactional
     public Persona update(Integer id, Persona entity) {
-        findById(id);
+        Persona actual = findById(id);
         validateReferences(entity);
+        validateDni(entity, actual);
         entity.setIdPersona(id);
         return repository.save(entity);
     }

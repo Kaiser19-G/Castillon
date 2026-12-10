@@ -34,13 +34,16 @@ public class EmpresaService {
 
     @Transactional
     public Empresa create(Empresa entity) {
+        validateRuc(entity, null);
+        if (entity.getEstado() == null || entity.getEstado().isBlank()) entity.setEstado("1");
         entity.setIdEmpresa(null);
         return repository.save(entity);
     }
 
     @Transactional
     public Empresa update(Integer id, Empresa entity) {
-        findById(id);
+        Empresa actual = findById(id);
+        validateRuc(entity, actual);
         entity.setIdEmpresa(id);
         return repository.save(entity);
     }
@@ -48,5 +51,22 @@ public class EmpresaService {
     @Transactional
     public void delete(Integer id) {
         repository.delete(findById(id));
+    }
+
+    /** RUC: 11 digitos y sin repetir. Solo se exige el formato si el RUC es nuevo o cambio (hay datos antiguos). */
+    private void validateRuc(Empresa entity, Empresa actual) {
+        String ruc = entity.getRuc() == null ? null : entity.getRuc().trim();
+        entity.setRuc(ruc == null || ruc.isEmpty() ? null : ruc);
+        if (entity.getRuc() == null) return;
+        boolean cambio = actual == null || actual.getRuc() == null || !entity.getRuc().equals(actual.getRuc().trim());
+        if (cambio && !entity.getRuc().matches("\\d{11}")) {
+            throw new IllegalArgumentException("El RUC debe tener exactamente 11 dígitos");
+        }
+        boolean repetido = actual == null
+                ? repository.existsByRuc(entity.getRuc())
+                : repository.existsByRucAndIdEmpresaNot(entity.getRuc(), actual.getIdEmpresa());
+        if (repetido) {
+            throw new IllegalArgumentException("Ya existe una empresa registrada con el RUC " + entity.getRuc());
+        }
     }
 }

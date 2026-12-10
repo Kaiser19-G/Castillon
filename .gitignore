@@ -1,0 +1,21 @@
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Java / backend
+target/
+*.class
+backend/uploads/
+uploads/
+
+# Entorno y secretos
+.env
+.env.local
+*.log
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

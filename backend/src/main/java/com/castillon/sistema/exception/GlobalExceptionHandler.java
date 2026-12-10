@@ -39,7 +39,8 @@ public class GlobalExceptionHandler {
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
             errors.putIfAbsent(error.getField(), error.getDefaultMessage());
         }
-        return ResponseEntity.badRequest().body(new ApiResponse<>(false, "Error de validación", errors, java.time.Instant.now()));
+        String detalle = String.join("; ", errors.values());
+        return ResponseEntity.badRequest().body(new ApiResponse<>(false, "Error de validación: " + detalle, errors, java.time.Instant.now()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -51,7 +52,25 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleIntegrity(DataIntegrityViolationException ex) {
         log.warn("Violación de integridad de datos: {}", ex.getMostSpecificCause().getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(ApiResponse.error("No se pudo guardar: el registro está referenciado o viola una restricción de la base de datos"));
+                .body(ApiResponse.error(mensajeIntegridad(ex)));
+    }
+
+    /** Traduce los errores de SQL Server mas comunes a un mensaje entendible. */
+    private static String mensajeIntegridad(DataIntegrityViolationException ex) {
+        String causa = String.valueOf(ex.getMostSpecificCause().getMessage());
+        if (causa.contains("REFERENCE constraint") || causa.contains("conflicted with the REFERENCE")) {
+            return "No se puede eliminar: este registro está siendo usado en otras tablas (por ejemplo ventas o pedidos). Puedes cambiar su estado a Inactivo.";
+        }
+        if (causa.contains("FOREIGN KEY")) {
+            return "No se pudo guardar: uno de los datos seleccionados no existe";
+        }
+        if (causa.contains("UNIQUE") || causa.contains("duplicate key")) {
+            return "No se pudo guardar: ya existe un registro con esos datos";
+        }
+        if (causa.contains("truncated")) {
+            return "No se pudo guardar: algún texto es más largo de lo que permite la base de datos";
+        }
+        return "No se pudo guardar: el registro viola una restricción de la base de datos";
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

@@ -59,11 +59,14 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/login", "/actuator/health", "/uploads/**",
                                 "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/auth/me", "/api/auth/cambiar-clave").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/api/ventas/**", "/api/pedidos/**", "/api/detalle_pedido/**")
+                        // El cajero puede registrar un cliente nuevo al momento de cobrar
+                        .requestMatchers(HttpMethod.POST, "/api/cliente/completo").hasAnyRole("ADMIN", "CAJERO", "GERENTE")
+                        .requestMatchers(HttpMethod.PUT, "/api/cliente/*/completo").hasAnyRole("ADMIN", "CAJERO", "GERENTE")
+                        .requestMatchers(HttpMethod.POST, "/api/ventas/**", "/api/pedidos/**", "/api/detalle-pedido/**")
                         .hasAnyRole("ADMIN", "CAJERO", "GERENTE")
-                        .requestMatchers(HttpMethod.PUT, "/api/ventas/**", "/api/pedidos/**", "/api/detalle_pedido/**")
+                        .requestMatchers(HttpMethod.PUT, "/api/ventas/**", "/api/pedidos/**", "/api/detalle-pedido/**")
                         .hasAnyRole("ADMIN", "CAJERO", "GERENTE")
-                        .requestMatchers(HttpMethod.DELETE, "/api/ventas/**", "/api/pedidos/**", "/api/detalle_pedido/**")
+                        .requestMatchers(HttpMethod.DELETE, "/api/ventas/**", "/api/pedidos/**", "/api/detalle-pedido/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                         .requestMatchers("/api/**").hasRole("ADMIN")

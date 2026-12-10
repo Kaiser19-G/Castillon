@@ -42,6 +42,9 @@ public class PedidosService {
 
     @Transactional
     public Pedidos create(Pedidos entity) {
+        if (entity.getIdMesa() == null) throw new IllegalArgumentException("Elige la mesa del pedido");
+        if (entity.getFecha() == null) entity.setFecha(java.time.LocalDate.now());
+        if (entity.getEstado() == null || entity.getEstado().isBlank()) entity.setEstado("1");
         validateReferences(entity);
         entity.setIdPedido(null);
         return repository.save(entity);

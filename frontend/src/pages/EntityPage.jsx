@@ -12,6 +12,7 @@ import ViewListIcon from '@mui/icons-material/ViewList';
 import ViewModuleIcon from '@mui/icons-material/ViewModule';
 import DataTable from '../components/DataTable';
 import EntityForm from '../components/EntityForm';
+import ClienteForm from '../components/ClienteForm';
 import PhotoGallery from '../components/PhotoGallery';
 import { useAuth } from '../auth/AuthContext';
 import api, { createEntity, deleteEntity, listEntities, updateEntity } from '../api/client';
@@ -136,9 +137,10 @@ export default function EntityPage() {
           {canEdit && <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate}>Nuevo</Button>}
         </Box>
       </Box>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
+      <Typography color="text.secondary" sx={{ mb: entity.note ? 1.5 : 3 }}>
         {rows.length} registro(s) · {canEdit ? 'CRUD completo' : 'Consulta'} {entity.hasPhoto ? '· imágenes incluidas' : ''}
       </Typography>
+      {entity.note && <Alert severity="info" variant="outlined" sx={{ mb: 3 }}>{entity.note}</Alert>}
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
       {loading ? (
@@ -156,7 +158,19 @@ export default function EntityPage() {
         />
       )}
 
-      {canEdit && (
+      {canEdit && entity.customForm === 'cliente' && (
+        <ClienteForm
+          open={formOpen}
+          initial={editing}
+          onClose={() => setFormOpen(false)}
+          onSaved={(message) => {
+            setFormOpen(false);
+            setToast({ open: true, message, severity: 'success' });
+            loadRows();
+          }}
+        />
+      )}
+      {canEdit && !entity.customForm && (
         <EntityForm
           entity={entity}
           open={formOpen}

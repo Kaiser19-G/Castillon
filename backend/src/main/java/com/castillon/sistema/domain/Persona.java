@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Formula;
 import jakarta.persistence.Transient;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
@@ -74,4 +75,8 @@ public class Persona {
 
     @Transient // La tabla original no tiene columna FOTO_URL: no se lee ni se guarda en BD
     private String fotoUrl;
+
+    /** Solo lectura: nombres + apellidos (no existe en la tabla). */
+    @Formula("(LTRIM(RTRIM(CONCAT(NOMBRES, ' ', APEPATERNO, ' ', APEMATERNO))))")
+    private String nombreCompleto;
 }

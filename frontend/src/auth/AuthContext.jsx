@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
     if (isAdmin) return true;
     const roles = user?.roles || [];
     const canOperate = roles.includes('ROLE_CAJERO') || roles.includes('ROLE_GERENTE');
-    return canOperate && ['ventas', 'pedidos', 'detalle_pedido'].includes(entityKey);
+    return canOperate && ['ventas', 'pedidos', 'detalle-pedido', 'cliente'].includes(entityKey);
   }, [isAdmin, user]);
 
   const value = useMemo(() => ({

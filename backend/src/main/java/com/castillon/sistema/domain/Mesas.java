@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Formula;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -39,4 +40,8 @@ public class Mesas {
     @Column(name = "ESTADO", columnDefinition = "char(1)")
     @Size(max = 1, message = "ESTADO no puede exceder 1 caracteres")
     private String estado;
+
+    /** Solo lectura: "Piso X - Mesa Y" (no existe en la tabla). */
+    @Formula("(CONCAT('Piso ', LTRIM(RTRIM(NUMPISO)), ' - Mesa ', LTRIM(RTRIM(NUNMESA))))")
+    private String descripcion;
 }

@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Formula;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
@@ -49,4 +50,8 @@ public class Empleado {
     @Column(name = "ESTADO", columnDefinition = "char(1)")
     @Size(max = 1, message = "ESTADO no puede exceder 1 caracteres")
     private String estado;
+
+    /** Solo lectura: nombre completo de la persona del empleado (no existe en la tabla). */
+    @Formula("((SELECT LTRIM(RTRIM(CONCAT(p.NOMBRES, ' ', p.APEPATERNO, ' ', p.APEMATERNO))) FROM PERSONA p WHERE p.IDPERSONA = IDPERSONA))")
+    private String nombreEmpleado;
 }
