@@ -31,8 +31,8 @@ public class VentasService {
     private final DetallePedidoRepository detallePedidoRepository;
     private final UsuarioActual usuarioActual;
 
-    /** Precios de la carta con IGV incluido: base = total / 1.18 */
-    private static final BigDecimal FACTOR_IGV = new BigDecimal("1.18");
+    /** Los precios de la carta NO incluyen IGV: se suma 18% (asi estan las ventas originales). */
+    private static final BigDecimal TASA_IGV = new BigDecimal("0.18");
     /** MONTOTOTAL, DESCUENTO, SUBTOTOTAL e IGV son decimal(6,2) en CASTILLONV2. */
     private static final BigDecimal MAXIMO_DECIMAL_6_2 = new BigDecimal("9999.99");
 
@@ -99,10 +99,11 @@ public class VentasService {
     /**
      * Reglas de negocio de una venta: los montos NO se escriben a mano, salen
      * de las lineas de DETALLE_PEDIDO del pedido.
+     * Mismo criterio que las ventas originales de CASTILLONV2:
      *   MONTOTOTAL = suma(CANTIDAD * PRECIO)
-     *   TOTALPAGAR = MONTOTOTAL - DESCUENTO
-     *   SUBTOTOTAL = TOTALPAGAR / 1.18   (precios con IGV incluido)
-     *   IGV        = TOTALPAGAR - SUBTOTOTAL
+     *   SUBTOTOTAL = MONTOTOTAL - DESCUENTO
+     *   IGV        = SUBTOTOTAL * 18%
+     *   TOTALPAGAR = SUBTOTOTAL + IGV
      */
     private void completarDatos(Ventas v, Integer idVentaActual) {
         if (v.getIdCliente() == null) throw new IllegalArgumentException("Elige el cliente de la venta");
@@ -143,13 +144,16 @@ public class VentasService {
         if (monto.compareTo(MAXIMO_DECIMAL_6_2) > 0) {
             throw new IllegalArgumentException("El monto total (" + monto + ") supera 9999.99, el máximo que admite la tabla VENTAS");
         }
-        BigDecimal total = monto.subtract(descuento);
-        BigDecimal subtotal = total.divide(FACTOR_IGV, 2, RoundingMode.HALF_UP);
+        BigDecimal subtotal = monto.subtract(descuento);
+        BigDecimal igv = subtotal.multiply(TASA_IGV).setScale(2, RoundingMode.HALF_UP);
+        if (igv.compareTo(MAXIMO_DECIMAL_6_2) > 0) {
+            throw new IllegalArgumentException("El IGV (" + igv + ") supera 9999.99, el máximo que admite la tabla VENTAS");
+        }
         v.setMontototal(monto);
         v.setDescuento(descuento);
-        v.setTotalpagar(total);
         v.setSubtototal(subtotal);
-        v.setIgv(total.subtract(subtotal));
+        v.setIgv(igv);
+        v.setTotalpagar(subtotal.add(igv));
     }
 
     /** Se llama cuando cambian las lineas de un pedido que ya se vendio. */

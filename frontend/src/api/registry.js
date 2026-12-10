@@ -364,12 +364,12 @@ export const entities = [
     "fields": [
       {
         "name": "idPedido",
-        "label": "Pedidos",
+        "label": "Pedido",
         "type": "number",
         "required": true,
         "fk": {
           "key": "pedidos",
-          "labelField": "idPedido"
+          "labelField": "descripcion"
         }
       },
       {
@@ -941,7 +941,7 @@ export const entities = [
     "group": "Comercial",
     "hasPhoto": false,
     "idField": "idPedido",
-    "labelField": "idPedido",
+    "labelField": "descripcion",
     "fields": [
       {
         "name": "idMesa",
@@ -1034,7 +1034,25 @@ export const entities = [
         "label": "Estado civil",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "SO",
+            "label": "Soltero(a)"
+          },
+          {
+            "value": "CA",
+            "label": "Casado(a)"
+          },
+          {
+            "value": "VI",
+            "label": "Viudo(a)"
+          },
+          {
+            "value": "DI",
+            "label": "Divorciado(a)"
+          }
+        ]
       },
       {
         "name": "dni",
@@ -1362,12 +1380,12 @@ export const entities = [
       },
       {
         "name": "idPedido",
-        "label": "Pedidos",
+        "label": "Pedido",
         "type": "number",
         "required": true,
         "fk": {
           "key": "pedidos",
-          "labelField": "idPedido"
+          "labelField": "descripcion"
         }
       },
       {
@@ -1426,7 +1444,7 @@ export const entities = [
       },
       {
         "name": "subtototal",
-        "label": "Subtotal sin IGV (S/)",
+        "label": "Subtotal (S/)",
         "type": "decimal",
         "required": false,
         "fk": null,
@@ -1470,7 +1488,7 @@ export const entities = [
         "defaultValue": "1"
       }
     ],
-    "note": "Primero crea el pedido y sus líneas en Detalle de pedido. Al guardar la venta, el monto total, el subtotal, el IGV y el total a pagar se calculan solos (precios con IGV incluido)."
+    "note": "Primero crea el pedido y sus líneas en Detalle de pedido. Al guardar la venta se calculan solos: monto total (suma de líneas), subtotal (monto − descuento), IGV (18% del subtotal) y total a pagar."
   }
 ];
 

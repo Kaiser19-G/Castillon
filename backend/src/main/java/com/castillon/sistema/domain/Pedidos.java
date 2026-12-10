@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Formula;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
@@ -38,4 +39,10 @@ public class Pedidos {
     @Column(name = "ESTADO", columnDefinition = "char(1)")
     @Size(max = 1, message = "ESTADO no puede exceder 1 caracteres")
     private String estado;
+
+    /** Solo lectura: "Pedido #15 - Piso 1 - Mesa 3 - 09/12/2026" (no existe en la tabla). */
+    @Formula("(CONCAT('Pedido #', IDPEDIDO, "
+            + "' - ', (SELECT CONCAT('Piso ', LTRIM(RTRIM(m.NUMPISO)), ' - Mesa ', LTRIM(RTRIM(m.NUNMESA))) FROM MESAS m WHERE m.IDMESA = IDMESA), "
+            + "' - ', FORMAT(FECHA, 'dd/MM/yyyy')))")
+    private String descripcion;
 }

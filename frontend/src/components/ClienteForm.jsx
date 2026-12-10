@@ -23,6 +23,11 @@ const PERSONA_VACIA = {
 const EMPRESA_VACIA = { ruc: '', razonSocial: '', direccion: '', telefono: '', estado: '1' };
 
 const ESTADOS = [{ value: '1', label: 'Activo' }, { value: '0', label: 'Inactivo' }];
+// Codigos que usa CASTILLONV2 en PERSONA.EST_CIVIL
+const ESTADOS_CIVILES = [
+  { value: 'SO', label: 'Soltero(a)' }, { value: 'CA', label: 'Casado(a)' },
+  { value: 'VI', label: 'Viudo(a)' }, { value: 'DI', label: 'Divorciado(a)' }
+];
 
 const REGLAS_PERSONA = [
   ['nombres', 'Los nombres son obligatorios', (v) => v.trim() !== ''],
@@ -171,7 +176,12 @@ export default function ClienteForm({ open, initial, onClose, onSaved }) {
                   <Grid item xs={12} sm={6} md={4}>{tf('Celular', persona.celular, setP('celular'), 'celular', { inputProps: { maxLength: 9, inputMode: 'numeric' } })}</Grid>
                   <Grid item xs={12} sm={6} md={4}>{tf('Correo', persona.correo, setP('correo'), 'correo', { inputProps: { maxLength: 80 } })}</Grid>
                   <Grid item xs={12} sm={6} md={4}>{tf('Fecha de nacimiento', persona.fecnac, setP('fecnac'), 'fecnac', { type: 'date', InputLabelProps: { shrink: true } })}</Grid>
-                  <Grid item xs={12} sm={6} md={4}>{tf('Estado civil', persona.estCivil, setP('estCivil'), 'estCivil', { inputProps: { maxLength: 2 }, helperText: 'Código de 2 letras' })}</Grid>
+                  <Grid item xs={12} sm={6} md={4}>
+                    <TextField select fullWidth size="small" label="Estado civil" value={persona.estCivil ?? ''} onChange={setP('estCivil')}>
+                      <MenuItem value=""><em>Sin especificar</em></MenuItem>
+                      {ESTADOS_CIVILES.map((o) => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>)}
+                    </TextField>
+                  </Grid>
                   <Grid item xs={12} sm={6} md={4}>
                     <FkSelect
                       field={{ name: 'idDistrito', label: 'Distrito', fk: { key: 'distrito', labelField: entityByKey.distrito.labelField } }}
