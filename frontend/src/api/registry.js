@@ -3,7 +3,7 @@ export const entities = [
   {
     "key": "area",
     "table": "AREA",
-    "label": "Area",
+    "label": "Área",
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idArea",
@@ -11,9 +11,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomarea",
-        "label": "Nomarea",
+        "label": "Área",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -21,7 +21,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -36,9 +47,9 @@ export const entities = [
     "fields": [
       {
         "name": "nombanco",
-        "label": "Nombanco",
+        "label": "Banco",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -46,7 +57,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -61,7 +83,7 @@ export const entities = [
     "fields": [
       {
         "name": "idVentas",
-        "label": "Idventas",
+        "label": "Ventas",
         "type": "number",
         "required": false,
         "fk": {
@@ -71,14 +93,14 @@ export const entities = [
       },
       {
         "name": "fechaemision",
-        "label": "Fechaemision",
+        "label": "Fecha de emisión",
         "type": "datetime",
         "required": false,
         "fk": null
       },
       {
         "name": "numero",
-        "label": "Numero",
+        "label": "Número",
         "type": "string",
         "required": false,
         "fk": null
@@ -95,7 +117,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -110,9 +143,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomcargo",
-        "label": "Nomcargo",
+        "label": "Cargo",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -120,14 +153,25 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
   {
     "key": "categoria",
     "table": "CATEGORIA",
-    "label": "Categoria",
+    "label": "Categoría",
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idCategoria",
@@ -135,9 +179,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomcategoria",
-        "label": "Nomcategoria",
+        "label": "Categoría",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -145,7 +189,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -156,36 +211,75 @@ export const entities = [
     "group": "Comercial",
     "hasPhoto": false,
     "idField": "idCliente",
-    "labelField": "idCliente",
+    "labelField": "nombreCliente",
     "fields": [
       {
+        "name": "nombreCliente",
+        "label": "Cliente",
+        "type": "string",
+        "required": false,
+        "fk": null,
+        "listOnly": true
+      },
+      {
+        "name": "tipoCliente",
+        "label": "Tipo",
+        "type": "string",
+        "required": false,
+        "fk": null,
+        "listOnly": true
+      },
+      {
+        "name": "documentoCliente",
+        "label": "DNI / RUC",
+        "type": "string",
+        "required": false,
+        "fk": null,
+        "listOnly": true
+      },
+      {
         "name": "idPersona",
-        "label": "Idpersona",
+        "label": "Persona",
         "type": "number",
         "required": false,
         "fk": {
           "key": "persona",
-          "labelField": "nombres"
-        }
+          "labelField": "nombreCompleto"
+        },
+        "listHidden": true
       },
       {
         "name": "idEmpresa",
-        "label": "Idempresa",
+        "label": "Empresa",
         "type": "number",
         "required": false,
         "fk": {
           "key": "empresa",
           "labelField": "razonSocial"
-        }
+        },
+        "listHidden": true
       },
       {
         "name": "estado",
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
-    ]
+    ],
+    "customForm": "cliente",
+    "note": "Para registrar un cliente se ingresan los datos de la persona o la empresa; la base de datos crea el cliente automáticamente (trigger TR_PERSONA_CLIENTE / TR_EMPRESA_CLIENTE)."
   },
   {
     "key": "contrato",
@@ -198,9 +292,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomcontrato",
-        "label": "Nomcontrato",
+        "label": "Contrato",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -208,7 +302,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -223,9 +328,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomdepartamento",
-        "label": "Nomdepartamento",
+        "label": "Departamento",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -233,14 +338,25 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
   {
     "key": "detalle-pedido",
     "table": "DETALLE_PEDIDO",
-    "label": "Detalle Pedido",
+    "label": "Detalle de pedido",
     "group": "Comercial",
     "hasPhoto": false,
     "idField": "idDetallePedido",
@@ -248,9 +364,9 @@ export const entities = [
     "fields": [
       {
         "name": "idPedido",
-        "label": "Idpedido",
+        "label": "Pedidos",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "pedidos",
           "labelField": "idPedido"
@@ -258,9 +374,9 @@ export const entities = [
       },
       {
         "name": "idProducto",
-        "label": "Idproducto",
+        "label": "Producto",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "producto",
           "labelField": "nomproducto"
@@ -268,7 +384,7 @@ export const entities = [
       },
       {
         "name": "idArea",
-        "label": "Idarea",
+        "label": "Área",
         "type": "number",
         "required": false,
         "fk": {
@@ -278,41 +394,55 @@ export const entities = [
       },
       {
         "name": "idUsuario",
-        "label": "Idusuario",
+        "label": "Usuario",
         "type": "number",
         "required": false,
         "fk": {
           "key": "usuario",
           "labelField": "logeo"
-        }
+        },
+        "helper": "Vacío = usuario que inicia sesión"
       },
       {
         "name": "cantidad",
         "label": "Cantidad",
         "type": "number",
-        "required": false,
-        "fk": null
+        "required": true,
+        "fk": null,
+        "defaultValue": 1
       },
       {
         "name": "precio",
-        "label": "Precio",
+        "label": "Precio (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "helper": "Vacío = precio del producto"
       },
       {
         "name": "estado",
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
   {
     "key": "deuda-generada",
     "table": "DEUDA_GENERADA",
-    "label": "Deuda Generada",
+    "label": "Deuda generada",
     "group": "Comercial",
     "hasPhoto": false,
     "idField": "idDeudaGenerada",
@@ -320,7 +450,7 @@ export const entities = [
     "fields": [
       {
         "name": "idVentas",
-        "label": "Idventas",
+        "label": "Ventas",
         "type": "number",
         "required": false,
         "fk": {
@@ -330,7 +460,7 @@ export const entities = [
       },
       {
         "name": "descripcion",
-        "label": "Descripcion",
+        "label": "Descripción",
         "type": "string",
         "required": false,
         "fk": null
@@ -340,7 +470,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -355,7 +496,7 @@ export const entities = [
     "fields": [
       {
         "name": "idProvincia",
-        "label": "Idprovincia",
+        "label": "Provincia",
         "type": "number",
         "required": false,
         "fk": {
@@ -365,9 +506,9 @@ export const entities = [
       },
       {
         "name": "nomdistrito",
-        "label": "Nomdistrito",
+        "label": "Distrito",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -375,7 +516,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -390,7 +542,7 @@ export const entities = [
     "fields": [
       {
         "name": "idVentas",
-        "label": "Idventas",
+        "label": "Ventas",
         "type": "number",
         "required": false,
         "fk": {
@@ -400,7 +552,7 @@ export const entities = [
       },
       {
         "name": "numrecibo",
-        "label": "Numrecibo",
+        "label": "N° recibo",
         "type": "string",
         "required": false,
         "fk": null
@@ -414,7 +566,7 @@ export const entities = [
       },
       {
         "name": "total",
-        "label": "Total",
+        "label": "Total (S/)",
         "type": "decimal",
         "required": false,
         "fk": null
@@ -424,7 +576,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -435,21 +598,29 @@ export const entities = [
     "group": "Administrativo",
     "hasPhoto": false,
     "idField": "idEmpleado",
-    "labelField": "turno",
+    "labelField": "nombreEmpleado",
     "fields": [
       {
-        "name": "idPersona",
-        "label": "Idpersona",
-        "type": "number",
+        "name": "nombreEmpleado",
+        "label": "Empleado",
+        "type": "string",
         "required": false,
+        "fk": null,
+        "listOnly": true
+      },
+      {
+        "name": "idPersona",
+        "label": "Persona",
+        "type": "number",
+        "required": true,
         "fk": {
           "key": "persona",
-          "labelField": "nombres"
+          "labelField": "nombreCompleto"
         }
       },
       {
         "name": "idContrato",
-        "label": "Idcontrato",
+        "label": "Contrato",
         "type": "number",
         "required": false,
         "fk": {
@@ -459,9 +630,9 @@ export const entities = [
       },
       {
         "name": "idCargo",
-        "label": "Idcargo",
+        "label": "Cargo",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "cargo",
           "labelField": "nomcargo"
@@ -469,7 +640,7 @@ export const entities = [
       },
       {
         "name": "salario",
-        "label": "Salario",
+        "label": "Salario (S/)",
         "type": "decimal",
         "required": false,
         "fk": null
@@ -486,7 +657,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -501,28 +683,30 @@ export const entities = [
     "fields": [
       {
         "name": "ruc",
-        "label": "Ruc",
+        "label": "RUC",
         "type": "string",
-        "required": false,
-        "fk": null
+        "required": true,
+        "fk": null,
+        "pattern": "^\\d{11}$",
+        "patternMessage": "El RUC tiene 11 dígitos"
       },
       {
         "name": "razonSocial",
-        "label": "Razon Social",
+        "label": "Razón social",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
         "name": "direccion",
-        "label": "Direccion",
+        "label": "Dirección",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "telefono",
-        "label": "Telefono",
+        "label": "Teléfono",
         "type": "string",
         "required": false,
         "fk": null
@@ -532,7 +716,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       },
       {
         "name": "fotoUrl",
@@ -541,7 +736,8 @@ export const entities = [
         "required": false,
         "fk": null
       }
-    ]
+    ],
+    "note": "Al registrar una empresa, la base de datos también la registra como cliente (trigger TR_EMPRESA_CLIENTE)."
   },
   {
     "key": "factura",
@@ -554,7 +750,7 @@ export const entities = [
     "fields": [
       {
         "name": "idVentas",
-        "label": "Idventas",
+        "label": "Ventas",
         "type": "number",
         "required": false,
         "fk": {
@@ -564,14 +760,14 @@ export const entities = [
       },
       {
         "name": "fechaemision",
-        "label": "Fechaemision",
+        "label": "Fecha de emisión",
         "type": "datetime",
         "required": false,
         "fk": null
       },
       {
         "name": "numero",
-        "label": "Numero",
+        "label": "Número",
         "type": "string",
         "required": false,
         "fk": null
@@ -588,7 +784,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -603,7 +810,7 @@ export const entities = [
     "fields": [
       {
         "name": "idDeudaGenerada",
-        "label": "Iddeuda Generada",
+        "label": "Deuda generada",
         "type": "number",
         "required": false,
         "fk": {
@@ -613,7 +820,7 @@ export const entities = [
       },
       {
         "name": "idBanco",
-        "label": "Idbanco",
+        "label": "Banco",
         "type": "number",
         "required": false,
         "fk": {
@@ -623,7 +830,7 @@ export const entities = [
       },
       {
         "name": "fechapago",
-        "label": "Fechapago",
+        "label": "Fecha de pago",
         "type": "date",
         "required": false,
         "fk": null
@@ -633,7 +840,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -644,18 +862,18 @@ export const entities = [
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idMesa",
-    "labelField": "numpiso",
+    "labelField": "descripcion",
     "fields": [
       {
         "name": "numpiso",
-        "label": "Numpiso",
+        "label": "N° piso",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "nunmesa",
-        "label": "Nunmesa",
+        "label": "N° mesa",
         "type": "string",
         "required": false,
         "fk": null
@@ -665,14 +883,25 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
   {
     "key": "metodo-pago",
     "table": "METODO_PAGO",
-    "label": "Metodo Pago",
+    "label": "Método de pago",
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idMetodoPago",
@@ -680,9 +909,9 @@ export const entities = [
     "fields": [
       {
         "name": "nommetodo",
-        "label": "Nommetodo",
+        "label": "Método de pago",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -690,7 +919,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -705,12 +945,12 @@ export const entities = [
     "fields": [
       {
         "name": "idMesa",
-        "label": "Idmesa",
+        "label": "Mesas",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "mesas",
-          "labelField": "numpiso"
+          "labelField": "descripcion"
         }
       },
       {
@@ -718,14 +958,26 @@ export const entities = [
         "label": "Fecha",
         "type": "date",
         "required": false,
-        "fk": null
+        "fk": null,
+        "helper": "Vacío = hoy"
       },
       {
         "name": "estado",
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -736,11 +988,19 @@ export const entities = [
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idPersona",
-    "labelField": "nombres",
+    "labelField": "nombreCompleto",
     "fields": [
       {
+        "name": "nombreCompleto",
+        "label": "Nombre completo",
+        "type": "string",
+        "required": false,
+        "fk": null,
+        "listOnly": true
+      },
+      {
         "name": "idDistrito",
-        "label": "Iddistrito",
+        "label": "Distrito",
         "type": "number",
         "required": false,
         "fk": {
@@ -752,54 +1012,58 @@ export const entities = [
         "name": "nombres",
         "label": "Nombres",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
         "name": "apepaterno",
-        "label": "Apepaterno",
+        "label": "Apellido paterno",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
         "name": "apematerno",
-        "label": "Apematerno",
+        "label": "Apellido materno",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "estCivil",
-        "label": "Est Civil",
+        "label": "Estado civil",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "dni",
-        "label": "Dni",
+        "label": "DNI",
         "type": "string",
-        "required": false,
-        "fk": null
+        "required": true,
+        "fk": null,
+        "pattern": "^\\d{8}$",
+        "patternMessage": "El DNI tiene 8 dígitos"
       },
       {
         "name": "direccion",
-        "label": "Direccion",
+        "label": "Dirección",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "celular",
-        "label": "Celular",
+        "label": "Celular (9 dígitos)",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "pattern": "^\\d{9}$",
+        "patternMessage": "El celular tiene 9 dígitos"
       },
       {
         "name": "fecnac",
-        "label": "Fecnac",
+        "label": "Fecha de nacimiento",
         "type": "date",
         "required": false,
         "fk": null
@@ -809,14 +1073,27 @@ export const entities = [
         "label": "Correo",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+        "patternMessage": "Correo no válido"
       },
       {
         "name": "estado",
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       },
       {
         "name": "fotoUrl",
@@ -825,7 +1102,8 @@ export const entities = [
         "required": false,
         "fk": null
       }
-    ]
+    ],
+    "note": "Al registrar una persona, la base de datos también la registra como cliente (trigger TR_PERSONA_CLIENTE). Para un cliente nuevo puedes usar directamente Comercial › Cliente."
   },
   {
     "key": "producto",
@@ -838,9 +1116,9 @@ export const entities = [
     "fields": [
       {
         "name": "idCategoria",
-        "label": "Idcategoria",
+        "label": "Categoría",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "categoria",
           "labelField": "nomcategoria"
@@ -848,23 +1126,23 @@ export const entities = [
       },
       {
         "name": "nomproducto",
-        "label": "Nomproducto",
+        "label": "Producto",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
         "name": "descripcion",
-        "label": "Descripcion",
+        "label": "Descripción",
         "type": "string",
         "required": false,
         "fk": null
       },
       {
         "name": "precio",
-        "label": "Precio",
+        "label": "Precio (S/)",
         "type": "decimal",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -879,7 +1157,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       },
       {
         "name": "fotoUrl",
@@ -901,7 +1190,7 @@ export const entities = [
     "fields": [
       {
         "name": "idDepartamento",
-        "label": "Iddepartamento",
+        "label": "Departamento",
         "type": "number",
         "required": false,
         "fk": {
@@ -911,9 +1200,9 @@ export const entities = [
       },
       {
         "name": "nomprovincia",
-        "label": "Nomprovincia",
+        "label": "Provincia",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -921,14 +1210,25 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
   {
     "key": "tipo-usuario",
     "table": "TIPO_USUARIO",
-    "label": "Tipo Usuario",
+    "label": "Tipo de usuario",
     "group": "Maestros",
     "hasPhoto": false,
     "idField": "idTipoUsuario",
@@ -936,9 +1236,9 @@ export const entities = [
     "fields": [
       {
         "name": "nomusuario",
-        "label": "Nomusuario",
+        "label": "Tipo de usuario",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
@@ -946,7 +1246,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
     ]
   },
@@ -961,19 +1272,19 @@ export const entities = [
     "fields": [
       {
         "name": "idEmpleado",
-        "label": "Idempleado",
+        "label": "Empleado",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "empleado",
-          "labelField": "turno"
+          "labelField": "nombreEmpleado"
         }
       },
       {
         "name": "idTipoUsuario",
-        "label": "Idtipo Usuario",
+        "label": "Tipo de usuario",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "tipo-usuario",
           "labelField": "nomusuario"
@@ -981,14 +1292,14 @@ export const entities = [
       },
       {
         "name": "logeo",
-        "label": "Logeo",
+        "label": "Usuario (login)",
         "type": "string",
-        "required": false,
+        "required": true,
         "fk": null
       },
       {
         "name": "clave",
-        "label": "Clave",
+        "label": "Clave (máx. 5)",
         "type": "string",
         "required": false,
         "fk": null
@@ -998,7 +1309,18 @@ export const entities = [
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       },
       {
         "name": "fotoUrl",
@@ -1020,19 +1342,19 @@ export const entities = [
     "fields": [
       {
         "name": "idCliente",
-        "label": "Idcliente",
+        "label": "Cliente",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "cliente",
-          "labelField": "idCliente"
+          "labelField": "nombreCliente"
         }
       },
       {
         "name": "idMetodoPago",
-        "label": "Idmetodo Pago",
+        "label": "Método de pago",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "metodo-pago",
           "labelField": "nommetodo"
@@ -1040,9 +1362,9 @@ export const entities = [
       },
       {
         "name": "idPedido",
-        "label": "Idpedido",
+        "label": "Pedidos",
         "type": "number",
-        "required": false,
+        "required": true,
         "fk": {
           "key": "pedidos",
           "labelField": "idPedido"
@@ -1050,71 +1372,105 @@ export const entities = [
       },
       {
         "name": "idUsuario",
-        "label": "Idusuario",
+        "label": "Usuario",
         "type": "number",
         "required": false,
         "fk": {
           "key": "usuario",
           "labelField": "logeo"
-        }
+        },
+        "helper": "Vacío = usuario que inicia sesión"
       },
       {
         "name": "fechaventa",
-        "label": "Fechaventa",
+        "label": "Fecha de venta",
         "type": "date",
         "required": false,
-        "fk": null
+        "fk": null,
+        "helper": "Vacío = hoy"
       },
       {
         "name": "documento",
-        "label": "Documento",
+        "label": "Comprobante",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "B",
+            "label": "Boleta"
+          },
+          {
+            "value": "F",
+            "label": "Factura"
+          }
+        ],
+        "defaultValue": "B"
       },
       {
         "name": "montototal",
-        "label": "Montototal",
+        "label": "Monto total (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "readOnly": true,
+        "helper": "Se calcula con el detalle del pedido"
       },
       {
         "name": "descuento",
-        "label": "Descuento",
+        "label": "Descuento (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "defaultValue": 0
       },
       {
         "name": "subtototal",
-        "label": "Subtototal",
+        "label": "Subtotal sin IGV (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "readOnly": true,
+        "helper": "Se calcula con el detalle del pedido"
       },
       {
         "name": "igv",
-        "label": "Igv",
+        "label": "IGV (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "readOnly": true,
+        "helper": "Se calcula con el detalle del pedido"
       },
       {
         "name": "totalpagar",
-        "label": "Totalpagar",
+        "label": "Total a pagar (S/)",
         "type": "decimal",
         "required": false,
-        "fk": null
+        "fk": null,
+        "readOnly": true,
+        "helper": "Se calcula con el detalle del pedido"
       },
       {
         "name": "estado",
         "label": "Estado",
         "type": "string",
         "required": false,
-        "fk": null
+        "fk": null,
+        "options": [
+          {
+            "value": "1",
+            "label": "Activo"
+          },
+          {
+            "value": "0",
+            "label": "Inactivo"
+          }
+        ],
+        "defaultValue": "1"
       }
-    ]
+    ],
+    "note": "Primero crea el pedido y sus líneas en Detalle de pedido. Al guardar la venta, el monto total, el subtotal, el IGV y el total a pagar se calculan solos (precios con IGV incluido)."
   }
 ];
 

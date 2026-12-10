@@ -10,6 +10,10 @@ import DeleteIcon from '@mui/icons-material/Delete';
 
 function formatValue(value, field, optionLabels) {
   if (value === null || value === undefined || value === '') return '—';
+  if (field.options) {
+    const option = field.options.find((item) => item.value === String(value).trim());
+    if (option) return option.label;
+  }
   if (field.fk && optionLabels?.[field.name]?.[value] !== undefined) {
     return optionLabels[field.name][value];
   }
@@ -31,7 +35,7 @@ export default function DataTable({ entity, rows, onEdit, onDelete, optionLabels
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const fields = useMemo(
-    () => entity.fields.filter((field) => field.name !== 'fotoUrl').slice(0, 6),
+    () => entity.fields.filter((field) => field.name !== 'fotoUrl' && !field.listHidden).slice(0, 7),
     [entity]
   );
 

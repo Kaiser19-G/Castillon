@@ -1,14 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, TextField, Zoom
+  Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Grid, MenuItem, TextField, Zoom
 } from '@mui/material';
 import FkSelect from './FkSelect';
 import ImageUpload from './ImageUpload';
 
-function initialValue(field) {
+function initialValue(field, isEdit) {
+  if (!isEdit && field.defaultValue !== undefined) return field.defaultValue;
   if (field.fk || field.type === 'number' || field.type === 'decimal') return null;
   return '';
 }
+
+/** Opciones del select; si el registro trae un valor antiguo que no esta en la lista, se agrega para no perderlo. */
+function optionsFor(field, value) {
+  const options = field.options || [];
+  const current = value === null || value === undefined ? '' : String(value).trim();
+  if (current && !options.some((option) => option.value === current)) {
+    return [...options, { value: current, label: `${current} (valor actual)` }];
+  }
+  return options;
+}
+
+const formFields = (entity) => entity.fields.filter((field) => field.name !== 'fotoUrl' && !field.listOnly);
 
 export default function EntityForm({ entity, open, initial, onClose, onSubmit, submitting }) {
   const [form, setForm] = useState({});
@@ -18,10 +31,13 @@ export default function EntityForm({ entity, open, initial, onClose, onSubmit, s
   useEffect(() => {
     if (!open) return;
     const next = {};
-    entity.fields.forEach((field) => {
+    formFields(entity).forEach((field) => {
       const value = initial?.[field.name];
-      next[field.name] = value === undefined || value === null ? initialValue(field) : value;
+      next[field.name] = value === undefined || value === null
+        ? initialValue(field, Boolean(initial))
+        : (field.options ? String(value).trim() : value);
     });
+    if (entity.hasPhoto) next.fotoUrl = initial?.fotoUrl ?? '';
     setForm(next);
     setErrors({});
   }, [entity, initial, open]);
@@ -31,31 +47,43 @@ export default function EntityForm({ entity, open, initial, onClose, onSubmit, s
   const handleSubmit = (event) => {
     event.preventDefault();
     const nextErrors = {};
-    entity.fields.filter((field) => field.required && (form[field.name] === null || form[field.name] === ''))
-      .forEach((field) => { nextErrors[field.name] = 'Campo obligatorio'; });
+    formFields(entity).forEach((field) => {
+      const value = form[field.name];
+      const empty = value === null || value === undefined || String(value).trim() === '';
+      if (field.required && !field.readOnly && empty) nextErrors[field.name] = 'Campo obligatorio';
+      else if (!empty && field.pattern && !new RegExp(field.pattern).test(String(value).trim())) {
+        nextErrors[field.name] = field.patternMessage || 'Formato no válido';
+      }
+      if (!empty && (field.type === 'number' || field.type === 'decimal') && Number(value) < 0) {
+        nextErrors[field.name] = 'No puede ser negativo';
+      }
+    });
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       return;
     }
     const payload = { ...form };
-    entity.fields.forEach((field) => {
+    formFields(entity).forEach((field) => {
       const value = payload[field.name];
       if ((field.type === 'number' || field.type === 'decimal' || field.fk) && value !== null && value !== '') {
         payload[field.name] = Number(value);
       } else if (value === '') {
         payload[field.name] = null;
+      } else if (typeof value === 'string') {
+        payload[field.name] = value.trim();
       }
     });
     onSubmit(payload);
   };
 
-  const visibleFields = entity.fields.filter((field) => field.name !== 'fotoUrl');
+  const visibleFields = formFields(entity);
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" TransitionComponent={Zoom} sx={{ '& .MuiDialog-paper': { borderRadius: 3 } }}>
       <form onSubmit={handleSubmit}>
         <DialogTitle sx={{ pb: 1 }}>{isEdit ? `Editar ${entity.label}` : `Nuevo registro de ${entity.label}`}</DialogTitle>
         <DialogContent dividers>
+          {entity.note && !isEdit && <Alert severity="info" sx={{ mb: 2 }}>{entity.note}</Alert>}
           {entity.hasPhoto && (
             <ImageUpload
               label={`Foto de ${entity.label.toLowerCase()}`}
@@ -78,17 +106,24 @@ export default function EntityForm({ entity, open, initial, onClose, onSubmit, s
                   <TextField
                     fullWidth
                     size="small"
+                    select={Boolean(field.options)}
                     label={field.label}
-                    type={field.type === 'number' || field.type === 'decimal'
+                    type={field.options ? undefined : field.type === 'number' || field.type === 'decimal'
                       ? 'number'
                       : field.type === 'date' ? 'date' : field.type === 'datetime' ? 'datetime-local' : 'text'}
                     value={form[field.name] ?? ''}
                     onChange={(event) => setValue(field.name, event.target.value)}
                     error={Boolean(errors[field.name])}
-                    helperText={errors[field.name] || ''}
-                    inputProps={field.type === 'decimal' ? { step: '0.01' } : undefined}
-                    required={field.required}
-                  />
+                    helperText={errors[field.name] || field.helper || ''}
+                    disabled={Boolean(field.readOnly)}
+                    InputLabelProps={field.type === 'date' || field.type === 'datetime' || field.readOnly ? { shrink: true } : undefined}
+                    inputProps={field.type === 'decimal' ? { step: '0.01', min: 0 } : field.type === 'number' ? { min: 0 } : undefined}
+                    required={field.required && !field.readOnly}
+                  >
+                    {field.options && optionsFor(field, form[field.name]).map((option) => (
+                      <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
+                    ))}
+                  </TextField>
                 )}
               </Grid>
             ))}

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import com.castillon.sistema.common.ClienteCompleto;
 import java.util.List;
 
 @RestController
@@ -41,6 +42,25 @@ public class ClienteController {
     @GetMapping("/{id}")
     public ApiResponse<Cliente> findById(@PathVariable Integer id) {
         return ApiResponse.ok(service.findById(id));
+    }
+
+    /** Datos completos (persona o empresa) de un cliente, para editarlo. */
+    @GetMapping("/{id}/completo")
+    public ApiResponse<ClienteCompleto> findCompleto(@PathVariable Integer id) {
+        return ApiResponse.ok(service.findCompleto(id));
+    }
+
+    /** Nuevo cliente: inserta PERSONA o EMPRESA y el trigger de la BD crea el CLIENTE. */
+    @PostMapping("/completo")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<Cliente> crearCompleto(@Valid @RequestBody ClienteCompleto request) {
+        return ApiResponse.ok("Cliente registrado", service.crearCompleto(request));
+    }
+
+    /** Edita los datos de la persona/empresa del cliente y su estado. */
+    @PutMapping("/{id}/completo")
+    public ApiResponse<Cliente> actualizarCompleto(@PathVariable Integer id, @Valid @RequestBody ClienteCompleto request) {
+        return ApiResponse.ok("Cliente actualizado", service.actualizarCompleto(id, request));
     }
 
     @PostMapping
